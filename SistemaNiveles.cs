@@ -269,11 +269,8 @@ public int VidaPorNivel { get; set; } = 5;
 public int ManaPorNivel { get; set; } = 4;
 public bool IgnorarEstatuas { get; set; } = true;
 }
-public class DatosJugador
-{
-public int Nivel { get; set; } = 1;
-public long XpActual { get; set; } = 0;
-public int VidaBase { get; set; } = 100;
-public int ManaBase { get; set; } = 20;
-}
-}
+        private void CargarDatos()
+        {
+            if (File.Exists(RutaDatos))
+                baseDatos = JsonSerializer.Deserialize<Dictionary<string, DatosJugador>>(File.ReadAllText(RutaDatos)) ?? new Dictionary<string, DatosJugador>();
+        }
