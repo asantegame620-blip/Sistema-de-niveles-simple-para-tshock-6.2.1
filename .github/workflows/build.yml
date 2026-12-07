@@ -1,0 +1,31 @@
+name: Compilar Plugin TShock
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar código del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar .NET 9.0
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Restaurar dependencias
+        run: dotnet restore
+
+      - name: Compilar en modo Release
+        run: dotnet build --configuration Release --no-restore
+
+      - name: Subir DLL compilado
+        uses: actions/upload-artifact@v4
+        with:
+          name: SistemaNiveles-TShock-6.2.1
+          path: bin/Release/net9.0/SistemaNiveles.dll
